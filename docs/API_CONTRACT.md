@@ -128,29 +128,33 @@ Response `200`: `{ success: true, data: { attempts: [ QuizAttempt, ... ] } }`
 ### POST /api/courses
 Private — instructor only.
 
-Request body:
+Request body (only `title`/`description` are read — `content` cannot be seeded here; use the content endpoint below):
 ```json
-{ "title": "Intro to React", "description": "...", "content": [ { "type": "video", "title": "Lesson 1", "url": "https://..." } ] }
+{ "title": "Intro to React", "description": "..." }
 ```
-Response `201`: `{ success: true, data: { course } }`
+Response `201`: `{ success: true, data: { course } }` — created with `content: []`, `isPublished: false`.
 
 ### GET /api/courses
-Public. List of published courses (supports pagination query params `?page=&limit=`).
+Public — no `authMiddleware` on this route. Returns published courses only (`isPublished: true`), sorted newest first. Supports no pagination yet (`?page=&limit=` are not implemented despite the original plan).
+
+> Note: the controller has a dead branch that would show an instructor their own unpublished courses if `req.user` were set, but since this route has no auth middleware, `req.user` is always undefined and the branch never runs. Not a bug per the current contract (route is documented as public), but worth knowing if "see my drafts" is expected here — currently only the instructor dashboard (`GET /api/dashboard/instructor`) surfaces an instructor's unpublished courses.
 
 ### GET /api/courses/:courseId
-Public. Single course with populated `content`.
+Public. Single course with populated `instructor` (`name`, `email`) and its `content` array.
 
 ### PUT /api/courses/:courseId
-Private — instructor only, must own the course.
+Private — instructor only, must own the course. Body may include any of `title`, `description`, `isPublished`.
 
 ### DELETE /api/courses/:courseId
-Private — instructor only, must own the course.
+Private — instructor only, must own the course. Also deletes any uploaded video/pdf files on disk for that course's content.
 
 ### POST /api/courses/:courseId/content
-Private — instructor only. Adds a video/pdf/notes item to `content[]`.
-```json
-{ "type": "pdf", "title": "Lecture Notes", "url": "https://..." }
-```
+Private — instructor only, must own the course. **`multipart/form-data`**, not JSON (differs from the original plan):
+- Fields: `type` (`video` | `pdf` | `notes`), `title`.
+- For `type: "video"` or `type: "pdf"`: attach the file under form field `file`; the server stores it under `backend/uploads/{videos|pdfs}/` and sets `content[].url` to the resulting `/uploads/...` path. Max size 150MB (see `backend/middleware/uploadMiddleware.js`).
+- For `type: "notes"`: send `notesBody` (string) instead of a file; it's stored directly as `content[].url`.
+
+Response `201`: `{ success: true, data: { course } }` — the whole updated course, not just the new content item.
 
 > Uses `Course` model (`backend/models/Course.js`) already defined by the auth/DB layer — don't redefine it.
 
@@ -176,7 +180,7 @@ Private — student only, must own the enrollment.
 ```json
 { "completedLessonId": "<contentItemId>" }
 ```
-Recalculates `progress` (%) as `completedLessons.length / course.content.length * 100`.
+Recalculates `progress` (%) as `completedLessons.length / course.content.length * 100`. Returns `400` if `completedLessonId` is already in `completedLessons` (no double-counting).
 
 > Uses the `Enrollment` model already defined — don't redefine it.
 
@@ -185,10 +189,38 @@ Recalculates `progress` (%) as `completedLessons.length / course.content.length 
 ## 5. Dashboard Module (owned by teammate)
 
 ### GET /api/dashboard/instructor
-Private — instructor only. Aggregate: courses created, total enrolled students, average quiz pass rate.
+Private — instructor only.
+
+Response `200`:
+```json
+{
+  "success": true,
+  "data": {
+    "stats": { "totalCourses": 3, "totalStudents": 42, "certificatesIssued": 5 },
+    "courses": [
+      { "courseId": "...", "title": "Intro to React", "isPublished": true, "enrolledCount": 20 }
+    ]
+  }
+}
+```
+> Simplified vs. the original plan: this does **not** include average quiz pass rate — only course/student/certificate counts.
 
 ### GET /api/dashboard/student
-Private — student only. Aggregate: enrolled courses + progress, quiz attempt history, certificates earned.
+Private — student only.
+
+Response `200`:
+```json
+{
+  "success": true,
+  "data": {
+    "stats": { "coursesEnrolled": 2, "avgProgress": 75, "certificatesEarned": 1 },
+    "courses": [
+      { "enrollmentId": "...", "courseId": "...", "title": "Intro to React", "instructor": "Jane Doe", "progress": 100 }
+    ]
+  }
+}
+```
+> Simplified vs. the original plan: this does **not** include quiz attempt history — only enrollment/progress/certificate counts.
 
 > Read-only aggregation endpoints — compose data from `Course`, `Enrollment`, `QuizAttempt`, `Certificate` models. No new schemas needed.
 
@@ -196,18 +228,22 @@ Private — student only. Aggregate: enrolled courses + progress, quiz attempt h
 
 ## 6. Certificate Module (owned by teammate)
 
-### POST /api/certificates
-Private — student only. Server should verify the student passed the course's quiz (check `QuizAttempt.passed`) and has 100% progress before issuing.
-```json
-{ "course": "<courseId>" }
-```
-Response `201`: `{ success: true, data: { certificate } }` (enforce one certificate per student/course — unique index already on the model).
+### POST /api/certificates/:courseId/generate
+Private — student only. `courseId` is a URL param, not a request body (differs from the original plan — no body needed).
+
+Verifies the student has a passing `QuizAttempt` for the course's quiz **and** has an `Enrollment` with `progress === 100` for that course; `403` if either check fails. If a certificate already exists for this student/course, returns `200` with the existing certificate instead of erroring (idempotent).
+
+Response `201` (first issue) or `200` (already existed): `{ success: true, data: { certificate } }` (enforce one certificate per student/course — unique index already on the model).
 
 ### GET /api/certificates/me
 Private — student only. List of the current student's certificates.
 
 ### GET /api/certificates/:certificateId
-Public (or private, team's choice) — used for certificate verification links.
+Private (any authenticated role) — restricted to the certificate's owning student; any other caller gets `403`. Returns a flattened shape, not the raw `Certificate` document:
+```json
+{ "success": true, "data": { "certificate": { "_id": "...", "studentName": "...", "courseName": "...", "completionDate": "...", "certificateUrl": "..." } } }
+```
+> Note: since this is student-only and owner-restricted, it does **not** currently work as a public verification link (e.g. an employer clicking `certificateUrl` without the student's own JWT would get a 401/403). Flagging in case the "verification link" use case from the original plan still matters — would need a public/unauthenticated read.
 
 > Uses the `Certificate` model already defined — don't redefine it.
 

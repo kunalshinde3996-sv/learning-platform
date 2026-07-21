@@ -1,3 +1,6 @@
+const dns = require('dns');
+dns.setServers(['8.8.8.8', '8.8.4.4']);
+
 require('dotenv').config();
 
 const express = require('express');
@@ -9,6 +12,10 @@ const { notFound, errorHandler } = require('./middleware/errorMiddleware');
 
 const authRoutes = require('./routes/authRoutes');
 const quizRoutes = require('./routes/quizRoutes');
+const certificateRoutes = require('./routes/certificateRoutes');
+const courseRoutes = require('./routes/courseRoutes');
+const enrollmentRoutes = require('./routes/enrollmentRoutes');
+const dashboardRoutes = require('./routes/dashboardRoutes');
 
 connectDB();
 
@@ -26,14 +33,12 @@ app.get('/api/health', (req, res) => {
   res.status(200).json({ success: true, message: 'API is healthy' });
 });
 
-// Routes owned by this module (auth + quiz).
-// Other members will mount their own routers here, e.g.:
-//   app.use('/api/courses', courseRoutes);
-//   app.use('/api/enrollments', enrollmentRoutes);
-//   app.use('/api/dashboard', dashboardRoutes);
-//   app.use('/api/certificates', certificateRoutes);
 app.use('/api/auth', authRoutes);
 app.use('/api/quiz', quizRoutes);
+app.use('/api/certificates', certificateRoutes);
+app.use('/api/courses', courseRoutes);
+app.use('/api/enrollments', enrollmentRoutes);
+app.use('/api/dashboard', dashboardRoutes);
 
 app.use(notFound);
 app.use(errorHandler);

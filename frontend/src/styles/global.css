@@ -1,0 +1,47 @@
+/* Google Font */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Poppins:wght@400;500;600;700&display=swap');
+
+/* Reset */
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+html{
+    scroll-behavior:smooth;
+}
+
+body{
+    font-family:'Inter',sans-serif;
+    background:#F5F7FB;
+    color:#1E293B;
+}
+
+/* Variables */
+
+:root{
+
+    --primary:#2563EB;
+    --secondary:#4F46E5;
+
+    --background:#F5F7FB;
+
+    --sidebar:#FFFFFF;
+
+    --card:#FFFFFF;
+
+    --text:#1E293B;
+
+    --success:#16A34A;
+
+    --warning:#F59E0B;
+
+    --danger:#DC2626;
+
+    --shadow:0 10px 25px rgba(0,0,0,.08);
+
+    --radius:18px;
+
+}

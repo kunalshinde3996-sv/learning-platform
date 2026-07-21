@@ -13,13 +13,13 @@ const enrollmentSchema = new mongoose.Schema(
       required: true,
     },
     progress: {
-      type: Number, // percentage 0-100
+      type: Number,
       default: 0,
       min: 0,
       max: 100,
     },
     completedLessons: {
-      type: [mongoose.Schema.Types.ObjectId], // references content._id within the Course
+      type: [mongoose.Schema.Types.ObjectId],
       default: [],
     },
     enrolledAt: {
@@ -30,7 +30,6 @@ const enrollmentSchema = new mongoose.Schema(
   { timestamps: true }
 );
 
-// A student can only enroll once per course
 enrollmentSchema.index({ student: 1, course: 1 }, { unique: true });
 
 module.exports = mongoose.model('Enrollment', enrollmentSchema);
