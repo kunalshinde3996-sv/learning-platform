@@ -108,6 +108,26 @@ border-color:var(--accent);
 
 }
 
+.options button.selected{
+
+border-color:var(--accent);
+
+background:var(--accent);
+
+color:white;
+
+}
+
+.quiz-error{
+
+color:#e05252;
+
+margin-top:16px;
+
+font-size:13px;
+
+}
+
 .quiz-footer{
 
 display:flex;
@@ -194,5 +214,53 @@ font-size:32px;
 font-weight:600;
 
 color:var(--text);
+
+}
+
+.result-icon{
+
+font-size:36px;
+
+margin-bottom:12px;
+
+}
+
+.result-icon.passed{
+
+color:#2ecc71;
+
+}
+
+.result-icon.failed{
+
+color:#e05252;
+
+}
+
+.score-card p{
+
+color:var(--text-muted);
+
+font-size:13px;
+
+margin-top:8px;
+
+}
+
+.cert-generate,
+.cert-success{
+
+margin-top:20px;
+
+}
+
+.cert-generate button,
+.cert-success button{
+
+display:inline-flex;
+
+align-items:center;
+
+gap:8px;
 
 }

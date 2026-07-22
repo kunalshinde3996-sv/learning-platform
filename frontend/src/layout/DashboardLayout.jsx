@@ -35,7 +35,9 @@ function DashboardLayout() {
 
         {activePage === "progress" && <Progress />}
 
-        {activePage === "quiz" && <Quiz />}
+        {activePage === "quiz" && (
+          <Quiz onViewCertificates={() => setActivePage("certificate")} />
+        )}
 
         {activePage === "certificate" && <Certificates />}
 
