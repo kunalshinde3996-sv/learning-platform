@@ -20,7 +20,7 @@ function RecentActivity() {
     {
       title: "Enrolled in Node.js",
       time: "2 days ago",
-      color: "#8B5CF6",
+      color: "#64748B",
     },
   ];
 

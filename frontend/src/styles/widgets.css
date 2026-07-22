@@ -1,22 +1,26 @@
-.widget{
+.widget,
+.widget-card{
 
-background:#111827;
+background:var(--surface);
 
-padding:25px;
+padding:20px;
 
-border-radius:20px;
+border-radius:var(--radius);
 
-border:1px solid rgba(255,255,255,.08);
-
-box-shadow:0 15px 35px rgba(0,0,0,.30);
+border:1px solid var(--border);
 
 }
 
-.widget h3{
+.widget h3,
+.widget-card h3{
 
-color:white;
+color:var(--text);
 
-margin-bottom:20px;
+margin-bottom:16px;
+
+font-size:15px;
+
+font-weight:600;
 
 }
 
@@ -28,24 +32,90 @@ list-style:none;
 
 .widget li{
 
-padding:14px;
+display:flex;
 
-margin-bottom:12px;
+align-items:center;
 
-background:#1E293B;
+gap:10px;
 
-border-radius:10px;
+padding:11px 12px;
 
-color:white;
+margin-bottom:8px;
 
-transition:.3s;
+background:var(--bg);
+
+border:1px solid var(--border);
+
+border-radius:var(--radius-sm);
+
+color:var(--text);
+
+font-size:13px;
 
 }
 
-.widget li:hover{
+.widget li:last-child{
 
-transform:translateX(10px);
+margin-bottom:0;
 
-background:#2563EB;
+}
+
+.widget li svg{
+
+color:var(--text-muted);
+
+flex-shrink:0;
+
+}
+
+.activity-item{
+
+display:flex;
+
+align-items:center;
+
+gap:12px;
+
+padding:10px 0;
+
+border-bottom:1px solid var(--border);
+
+}
+
+.activity-item:last-child{
+
+border-bottom:none;
+
+padding-bottom:0;
+
+}
+
+.activity-dot{
+
+width:8px;
+
+height:8px;
+
+border-radius:50%;
+
+flex-shrink:0;
+
+}
+
+.activity-item h4{
+
+color:var(--text);
+
+font-size:13px;
+
+font-weight:500;
+
+}
+
+.activity-item small{
+
+color:var(--text-muted);
+
+font-size:12px;
 
 }

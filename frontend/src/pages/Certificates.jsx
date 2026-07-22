@@ -1,72 +1,87 @@
+import { useState, useEffect } from "react";
+import { Link } from "react-router-dom";
 import "../styles/certificate.css";
-import { FaDownload, FaEye, FaAward } from "react-icons/fa";
+import { FaExternalLinkAlt, FaAward, FaCertificate } from "react-icons/fa";
+import { getMyCertificates } from "../api/certificatesApi";
+
+function formatDate(dateString) {
+  return new Date(dateString).toLocaleDateString(undefined, {
+    year: "numeric",
+    month: "long",
+    day: "numeric",
+  });
+}
 
 function Certificates() {
+  const [certificates, setCertificates] = useState([]);
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState("");
 
-  const certificates = [
-    {
-      course: "React Development",
-      date: "15 July 2026",
-      grade: "A+",
-    },
-    {
-      course: "Node.js Backend",
-      date: "28 June 2026",
-      grade: "A",
-    },
-    {
-      course: "MongoDB Master",
-      date: "10 May 2026",
-      grade: "A+",
-    },
-    {
-      course: "Java Programming",
-      date: "18 April 2026",
-      grade: "B+",
-    },
-  ];
+  useEffect(() => {
+    const fetchCertificates = async () => {
+      try {
+        const data = await getMyCertificates();
+        setCertificates(data);
+      } catch (err) {
+        setError(err.response?.data?.message || "Failed to load certificates.");
+      } finally {
+        setLoading(false);
+      }
+    };
+    fetchCertificates();
+  }, []);
 
   return (
     <div className="page">
 
       <div className="page-header">
-        <h1>🏆 Certificates</h1>
+        <h1><FaCertificate /> Certificates</h1>
         <p>Your completed course certificates.</p>
       </div>
 
-      <div className="certificate-grid">
+      {loading && <p>Loading certificates...</p>}
 
-        {certificates.map((item, index) => (
+      {!loading && error && <p>{error}</p>}
 
-          <div className="certificate-card" key={index}>
+      {!loading && !error && certificates.length === 0 && (
+        <div className="empty-state">
+          <FaAward />
+          <h3>No certificates yet</h3>
+          <p>Complete a course and pass its quiz to earn your first certificate.</p>
+        </div>
+      )}
 
-            <FaAward className="certificate-icon" />
+      {!loading && !error && certificates.length > 0 && (
+        <div className="certificate-grid">
 
-            <h2>{item.course}</h2>
+          {certificates.map((item) => (
 
-            <p>Completed : {item.date}</p>
+            <div className="certificate-card" key={item._id}>
 
-            <span>Grade : {item.grade}</span>
+              <FaAward className="certificate-icon" />
 
-            <div className="certificate-buttons">
+              <h2>{item.course?.title || "Untitled course"}</h2>
 
-              <button className="view-btn">
-                <FaEye />
-                View
-              </button>
+              <p>Issued {formatDate(item.issuedAt)}</p>
 
-              <button className="download-btn">
-                <FaDownload />
-                Download
-              </button>
+              <div className="certificate-buttons">
+
+                <Link
+                  className="view-btn"
+                  to={`/certificates/${item._id}`}
+                >
+                  <FaExternalLinkAlt />
+                  View
+                </Link>
+
+              </div>
 
             </div>
 
-          </div>
+          ))}
 
-        ))}
-
-      </div>
+        </div>
+      )}
 
     </div>
   );

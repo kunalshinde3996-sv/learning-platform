@@ -1,22 +1,32 @@
 .achievement-card{
 
-margin-top:40px;
+margin-top:24px;
 
-background:#111827;
+background:var(--surface);
 
-padding:30px;
+padding:22px;
 
-border-radius:20px;
+border-radius:var(--radius);
 
-border:1px solid rgba(255,255,255,.08);
+border:1px solid var(--border);
 
 }
 
 .achievement-card h2{
 
-color:white;
+color:var(--text);
 
-margin-bottom:30px;
+margin-bottom:20px;
+
+font-size:15px;
+
+font-weight:600;
+
+display:flex;
+
+align-items:center;
+
+gap:8px;
 
 }
 
@@ -26,54 +36,50 @@ display:grid;
 
 grid-template-columns:repeat(3,1fr);
 
-gap:20px;
+gap:14px;
 
 }
 
 .achievement-item{
 
-background:#1E293B;
+background:var(--bg);
 
-padding:30px;
+padding:20px;
 
-border-radius:18px;
+border-radius:var(--radius-sm);
+
+border:1px solid var(--border);
 
 text-align:center;
-
-transition:.4s;
-
-cursor:pointer;
-
-}
-
-.achievement-item:hover{
-
-transform:translateY(-8px);
-
-background:#2563EB;
 
 }
 
 .achievement-item svg{
 
-font-size:45px;
+font-size:26px;
 
-color:#FFD700;
+color:var(--accent);
 
-margin-bottom:15px;
+margin-bottom:12px;
 
 }
 
 .achievement-item h3{
 
-color:white;
+color:var(--text);
 
-margin-bottom:10px;
+margin-bottom:6px;
+
+font-size:14px;
+
+font-weight:600;
 
 }
 
 .achievement-item p{
 
-color:#CBD5E1;
+color:var(--text-muted);
+
+font-size:12px;
 
 }

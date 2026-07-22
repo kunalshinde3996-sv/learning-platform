@@ -43,7 +43,7 @@ function InstructorMainContent() {
     <main className="main-content">
 
       <section className="welcome-section">
-        <h1>Instructor Overview 👋</h1>
+        <h1>Instructor overview</h1>
         <p>Track how your courses and students are doing.</p>
       </section>
 
@@ -51,23 +51,20 @@ function InstructorMainContent() {
         <StatCard
           title="Courses"
           value={loading ? "..." : stats.totalCourses}
-          color="#3B82F6"
         />
 
         <StatCard
           title="Students Enrolled"
           value={loading ? "..." : stats.totalStudents}
-          color="#10B981"
         />
 
         <StatCard
           title="Certificates Issued"
           value={loading ? "..." : stats.certificatesIssued}
-          color="#8B5CF6"
         />
       </section>
 
-      <section style={{ marginTop: "30px" }}>
+      <section style={{ marginTop: "24px" }}>
         {loading && <p>Loading courses...</p>}
         {!loading && (
           <CourseTable

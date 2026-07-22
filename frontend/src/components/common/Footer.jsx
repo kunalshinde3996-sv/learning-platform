@@ -8,7 +8,7 @@ return(
 
 <p>
 
-© 2026 LearnHub LMS • Developed by <b>Trisha Turkar</b>
+© 2026 LearnHub LMS. All rights reserved.
 
 </p>
 

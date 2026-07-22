@@ -1,4 +1,5 @@
 import { useState, useEffect } from "react";
+import { FaRocket } from "react-icons/fa";
 import "../styles/dashboard.css";
 import "../styles/cards.css";
 import "../styles/courseCard.css";
@@ -19,6 +20,7 @@ import ProfileCard from "../components/widgets/ProfileCard";
 import CourseTable from "../components/tables/CourseTable";
 import Footer from "../components/common/Footer";
 import { getStudentDashboard } from "../api/dashboardApi";
+import { getStoredUser } from "../utils/auth";
 
 function MainContent() {
   const [stats, setStats] = useState({
@@ -44,23 +46,27 @@ function MainContent() {
     fetchDashboard();
   }, []);
 
+  const user = getStoredUser();
+
+  const courseRows = courses.map((c) => [c.title, c.instructor, `${c.progress}%`]);
+
   return (
     <main className="main-content">
 
       {/* Welcome Section */}
       <section className="welcome-section">
-        <h1>Welcome Back 👋</h1>
+        <h1>Welcome back</h1>
         <p>Continue your learning journey and track your progress.</p>
       </section>
       <div className="hero-banner">
 
         <div className="hero-left">
-          <h2>🚀 Continue Your Learning Journey</h2>
+          <h2><FaRocket /> Continue your learning journey</h2>
           <p>
             Complete today's lessons and increase your overall learning score.
           </p>
           <button className="hero-btn">
-            Continue Learning →
+            Continue Learning
           </button>
         </div>
 
@@ -78,19 +84,16 @@ function MainContent() {
         <StatCard
           title="Courses"
           value={loading ? "..." : stats.coursesEnrolled}
-          color="#3B82F6"
         />
 
         <StatCard
           title="Avg Progress"
           value={loading ? "..." : `${stats.avgProgress}%`}
-          color="#10B981"
         />
 
         <StatCard
           title="Certificates"
           value={loading ? "..." : stats.certificatesEarned}
-          color="#8B5CF6"
         />
       </section>
 
@@ -129,17 +132,28 @@ function MainContent() {
       {/* Recent Activity & Profile */}
       <section className="bottom-grid">
         <RecentActivity />
-        <ProfileCard />
+        <ProfileCard
+          name={user?.name}
+          role={user?.role === "instructor" ? "Instructor" : "Student"}
+          coursesEnrolled={loading ? null : stats.coursesEnrolled}
+          certificatesEarned={loading ? null : stats.certificatesEarned}
+          avgProgress={loading ? null : stats.avgProgress}
+        />
       </section>
 
       {/* Achievements */}
-      <section style={{ marginTop: "30px" }}>
+      <section style={{ marginTop: "24px" }}>
         <Achievements />
       </section>
 
       {/* Course Table */}
-      <section style={{ marginTop: "30px" }}>
-        <CourseTable />
+      <section style={{ marginTop: "24px" }}>
+        {!loading && (
+          <CourseTable
+            headers={["Course", "Instructor", "Progress"]}
+            rows={courseRows}
+          />
+        )}
       </section>
 
       <Footer />

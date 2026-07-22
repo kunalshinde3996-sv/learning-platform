@@ -1,11 +1,12 @@
 import "../styles/quiz.css";
+import { FaQuestionCircle, FaClock } from "react-icons/fa";
 
 function Quiz() {
   return (
     <div className="page">
 
       <div className="page-header">
-        <h1>📝 React Quiz</h1>
+        <h1><FaQuestionCircle /> React Quiz</h1>
         <p>Test your knowledge and improve your skills.</p>
       </div>
 
@@ -13,9 +14,9 @@ function Quiz() {
 
         <div className="quiz-top">
 
-          <h2>Question 1 / 10</h2>
+          <h2>Question 1 of 10</h2>
 
-          <div className="timer">⏱ 09 : 45</div>
+          <div className="timer"><FaClock /> 09:45</div>
 
         </div>
 
@@ -42,7 +43,7 @@ function Quiz() {
           </button>
 
           <button className="next-btn">
-            Next Question →
+            Next Question
           </button>
 
         </div>
@@ -53,7 +54,7 @@ function Quiz() {
 
         <h2>Current Score</h2>
 
-        <h1>08 / 10</h1>
+        <h1>8 / 10</h1>
 
       </div>
 

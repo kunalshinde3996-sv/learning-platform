@@ -1,4 +1,5 @@
 import "../../styles/widgets.css";
+import { FaBell, FaCheckCircle, FaQuestionCircle, FaAward, FaBook } from "react-icons/fa";
 
 function Notifications(){
 
@@ -6,17 +7,17 @@ return(
 
 <div className="widget">
 
-<h3>🔔 Notifications</h3>
+<h3><FaBell /> Notifications</h3>
 
 <ul>
 
-<li>✔ React Assignment Submitted</li>
+<li><FaCheckCircle /> React assignment submitted</li>
 
-<li>🎯 New Quiz Available</li>
+<li><FaQuestionCircle /> New quiz available</li>
 
-<li>🏆 Certificate Unlocked</li>
+<li><FaAward /> Certificate unlocked</li>
 
-<li>📚 New Course Added</li>
+<li><FaBook /> New course added</li>
 
 </ul>
 

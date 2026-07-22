@@ -1,4 +1,5 @@
 import "../styles/pages.css";
+import { FaChartLine } from "react-icons/fa";
 import ProgressChart from "../components/charts/ProgressChart";
 import ActivityChart from "../components/charts/ActivityChart";
 
@@ -7,7 +8,7 @@ function Progress() {
     <div className="page">
 
       <div className="page-header">
-        <h1>📈 Learning Progress</h1>
+        <h1><FaChartLine /> Learning Progress</h1>
         <p>Track your performance and improve your skills.</p>
       </div>
 
@@ -30,7 +31,7 @@ function Progress() {
         </div>
 
         <div className="progress-box">
-          <h2>25🔥</h2>
+          <h2>25</h2>
           <p>Learning Streak</p>
         </div>
 

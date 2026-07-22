@@ -1,23 +1,28 @@
-import StudentDashboard from "./pages/StudentDashboard/StudentDashboard.jsx";
-import InstructorDashboard from "./pages/InstructorDashboard/InstructorDashboard.jsx";
+import { lazy } from "react";
+import { Routes, Route, Navigate } from "react-router-dom";
+import Login from "./pages/Login.jsx";
+import Signup from "./pages/Signup.jsx";
+import ProtectedRoute from "./components/ProtectedRoute.jsx";
 
-function getRoleFromToken() {
-  const token = localStorage.getItem("token");
-  if (!token) return null;
-
-  try {
-    const payload = token.split(".")[1];
-    const decoded = JSON.parse(atob(payload.replace(/-/g, "+").replace(/_/g, "/")));
-    return decoded.role || null;
-  } catch (error) {
-    console.error("Failed to decode token:", error);
-    return null;
-  }
-}
+const CertificateView = lazy(() => import("./pages/CertificateView.jsx"));
 
 function App() {
-  const role = getRoleFromToken();
-  return role === "instructor" ? <InstructorDashboard /> : <StudentDashboard />;
+  return (
+    <Routes>
+      <Route path="/login" element={<Login />} />
+      <Route path="/signup" element={<Signup />} />
+      <Route path="/" element={<ProtectedRoute />} />
+      <Route
+        path="/certificates/:id"
+        element={
+          <ProtectedRoute>
+            <CertificateView />
+          </ProtectedRoute>
+        }
+      />
+      <Route path="*" element={<Navigate to="/" replace />} />
+    </Routes>
+  );
 }
 
 export default App;

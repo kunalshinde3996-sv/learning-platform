@@ -1,4 +1,5 @@
 import "../../styles/widgets.css";
+import { FaCalendarAlt, FaCircle } from "react-icons/fa";
 
 function UpcomingTasks(){
 
@@ -6,17 +7,17 @@ return(
 
 <div className="widget">
 
-<h3>📅 Upcoming Tasks</h3>
+<h3><FaCalendarAlt /> Upcoming Tasks</h3>
 
 <ul>
 
-<li>HTML Quiz</li>
+<li><FaCircle size={6} /> HTML Quiz</li>
 
-<li>React Project</li>
+<li><FaCircle size={6} /> React Project</li>
 
-<li>Database Assignment</li>
+<li><FaCircle size={6} /> Database Assignment</li>
 
-<li>Final Presentation</li>
+<li><FaCircle size={6} /> Final Presentation</li>
 
 </ul>
 

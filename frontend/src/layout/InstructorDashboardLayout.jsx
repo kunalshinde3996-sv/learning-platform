@@ -3,17 +3,8 @@ import { useState } from "react";
 import InstructorSidebar from "./InstructorSidebar";
 import Navbar from "./Navbar";
 import InstructorMainContent from "./InstructorMainContent";
-
-function ComingSoon({ label }) {
-  return (
-    <main className="main-content">
-      <section className="welcome-section">
-        <h1>{label}</h1>
-        <p>This section is coming soon.</p>
-      </section>
-    </main>
-  );
-}
+import InstructorCourses from "../pages/InstructorCourses";
+import Settings from "../pages/Settings";
 
 function InstructorDashboardLayout() {
 
@@ -31,15 +22,14 @@ function InstructorDashboardLayout() {
 
         <Navbar
           title="Instructor Dashboard"
-          name="Instructor"
           roleLabel="Instructor"
         />
 
         {activePage === "dashboard" && <InstructorMainContent />}
 
-        {activePage === "courses" && <ComingSoon label="📚 Courses" />}
+        {activePage === "courses" && <InstructorCourses />}
 
-        {activePage === "settings" && <ComingSoon label="⚙️ Settings" />}
+        {activePage === "settings" && <Settings />}
 
       </div>
 

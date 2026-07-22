@@ -38,8 +38,8 @@ return(
 
 <Bar
 dataKey="hours"
-fill="#8B5CF6"
-radius={[8,8,0,0]}
+fill="#2563EB"
+radius={[4,4,0,0]}
 />
 
 </BarChart>

@@ -1,44 +1,45 @@
 import "../../styles/profile.css";
-import { FaUserGraduate, FaAward, FaBookOpen, FaFire } from "react-icons/fa";
-import { motion } from "framer-motion";
+import { FaBookOpen, FaAward, FaChartLine } from "react-icons/fa";
 
-function ProfileCard() {
+function getInitials(name) {
+  if (!name) return "?";
+  const parts = name.trim().split(/\s+/);
+  const initials = parts.length > 1 ? parts[0][0] + parts[parts.length - 1][0] : parts[0][0];
+  return initials.toUpperCase();
+}
+
+function ProfileCard({ name, role, coursesEnrolled, certificatesEarned, avgProgress }) {
   return (
-    <motion.div
-      className="profile-card"
-      whileHover={{ scale: 1.02 }}
-    >
-      <img
-        src="https://i.pravatar.cc/200"
-        alt="student"
-      />
+    <div className="profile-card widget-profile-card">
 
-      <h2>Trisha Turkar</h2>
+      <div className="profile-avatar-lg">
+        {getInitials(name)}
+      </div>
 
-      <p>Computer Science Student</p>
+      <h2>{name || "Account"}</h2>
+
+      <p>{role || "Student"}</p>
 
       <div className="profile-stats">
 
         <div>
           <FaBookOpen />
-          <span>12 Courses</span>
+          <span>{coursesEnrolled ?? "--"} Courses</span>
         </div>
 
         <div>
           <FaAward />
-          <span>5 Certificates</span>
+          <span>{certificatesEarned ?? "--"} Certificates</span>
         </div>
 
         <div>
-          <FaFire />
-          <span>25 Day Streak</span>
+          <FaChartLine />
+          <span>{avgProgress != null ? `${avgProgress}%` : "--"} Avg Progress</span>
         </div>
 
       </div>
 
-      <button>Edit Profile</button>
-
-    </motion.div>
+    </div>
   );
 }
 

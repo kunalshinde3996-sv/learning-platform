@@ -1,78 +1,77 @@
+import { useState, useEffect } from "react";
 import "../styles/profile.css";
-import {
-  FaEnvelope,
-  FaPhone,
-  FaMapMarkerAlt,
-  FaGithub,
-  FaLinkedin,
-  FaAward,
-  FaFire,
-} from "react-icons/fa";
+import { FaEnvelope, FaUserGraduate } from "react-icons/fa";
+import { getStoredUser } from "../utils/auth";
+import { getStudentDashboard } from "../api/dashboardApi";
+
+function getInitials(name) {
+  if (!name) return "?";
+  const parts = name.trim().split(/\s+/);
+  const initials = parts.length > 1 ? parts[0][0] + parts[parts.length - 1][0] : parts[0][0];
+  return initials.toUpperCase();
+}
 
 function Profile() {
+  const user = getStoredUser();
+  const [stats, setStats] = useState(null);
+  const [loading, setLoading] = useState(true);
+
+  useEffect(() => {
+    const fetchStats = async () => {
+      try {
+        const data = await getStudentDashboard();
+        setStats(data.stats);
+      } catch (error) {
+        console.error("Failed to load profile stats:", error);
+      } finally {
+        setLoading(false);
+      }
+    };
+    fetchStats();
+  }, []);
+
   return (
     <div className="page">
 
+      <div className="page-header">
+        <h1><FaUserGraduate /> Profile</h1>
+        <p>Your account details and learning summary.</p>
+      </div>
+
       <div className="profile-card">
 
-        <img
-          src="https://i.pravatar.cc/220"
-          alt="Profile"
-          className="profile-image"
-        />
+        <div className="profile-avatar-lg">
+          {getInitials(user?.name)}
+        </div>
 
-        <h1>Trisha Turkar</h1>
+        <h1>{user?.name || "Account"}</h1>
 
         <p className="role">
-          Computer Science Student | Frontend Developer
+          {user?.role === "instructor" ? "Instructor" : "Student"}
         </p>
 
         <div className="profile-info">
 
-          <p><FaEnvelope /> trisha@email.com</p>
-
-          <p><FaPhone /> +91 98765 43210</p>
-
-          <p><FaMapMarkerAlt /> Nagpur, India</p>
+          <p><FaEnvelope /> {user?.email || "--"}</p>
 
         </div>
 
         <div className="stats">
 
           <div>
-            <h2>12</h2>
+            <h2>{loading ? "..." : stats?.coursesEnrolled ?? 0}</h2>
             <span>Courses</span>
           </div>
 
           <div>
-            <h2>5</h2>
+            <h2>{loading ? "..." : stats?.certificatesEarned ?? 0}</h2>
             <span>Certificates</span>
           </div>
 
           <div>
-            <h2>92%</h2>
-            <span>Average</span>
+            <h2>{loading ? "..." : `${stats?.avgProgress ?? 0}%`}</h2>
+            <span>Average Progress</span>
           </div>
-
-        </div>
-
-        <div className="badges">
-
-          <span><FaAward /> Top Learner</span>
-
-          <span><FaFire /> 25 Day Streak</span>
-
-        </div>
-
-        <div className="social-buttons">
-
-          <button>
-            <FaGithub /> GitHub
-          </button>
-
-          <button>
-            <FaLinkedin /> LinkedIn
-          </button>
 
         </div>
 

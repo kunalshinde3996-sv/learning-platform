@@ -1,12 +1,14 @@
 .table-card{
 
-margin-top:40px;
+margin-top:24px;
 
-background:#111827;
+background:var(--surface);
 
-padding:30px;
+padding:22px;
 
-border-radius:20px;
+border-radius:var(--radius);
+
+border:1px solid var(--border);
 
 }
 
@@ -16,32 +18,52 @@ width:100%;
 
 border-collapse:collapse;
 
-margin-top:20px;
+margin-top:16px;
 
 }
 
 th{
 
-background:#2563EB;
+background:var(--bg);
 
-padding:16px;
+padding:12px 14px;
 
-color:white;
+color:var(--text-muted);
+
+text-align:left;
+
+font-size:12px;
+
+font-weight:600;
+
+text-transform:uppercase;
+
+letter-spacing:.03em;
+
+border-bottom:1px solid var(--border);
 
 }
 
 td{
 
-padding:18px;
+padding:14px;
 
-border-bottom:1px solid rgba(255,255,255,.08);
+border-bottom:1px solid var(--border);
 
-color:#CBD5E1;
+color:var(--text);
+
+font-size:14px;
 
 }
 
-tr:hover{
+tr:last-child td{
 
-background:#1E293B;
+border-bottom:none;
+
+}
+
+tr:hover td{
+
+background:rgba(255,255,255,.02);
 
 }

@@ -1,15 +1,10 @@
 import "../../styles/achievement.css";
 import { FaMedal, FaTrophy, FaFire } from "react-icons/fa";
-import { motion } from "framer-motion";
 
 function Achievements() {
   return (
-    <motion.div
-      className="achievement-card"
-      initial={{ opacity: 0 }}
-      whileInView={{ opacity: 1 }}
-    >
-      <h2>🏆 Achievements</h2>
+    <div className="achievement-card">
+      <h2><FaTrophy /> Achievements</h2>
 
       <div className="achievement-grid">
 
@@ -33,7 +28,7 @@ function Achievements() {
 
       </div>
 
-    </motion.div>
+    </div>
   );
 }
 

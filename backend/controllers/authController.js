@@ -115,4 +115,83 @@ const getMe = async (req, res) => {
   }
 };
 
-module.exports = { signup, login, getMe };
+// @route   PATCH /api/auth/change-password
+// @access  Private
+const changePassword = async (req, res) => {
+  try {
+    const errors = validationResult(req);
+    if (!errors.isEmpty()) {
+      return sendError(res, 400, 'Validation failed', errors.array());
+    }
+
+    const { currentPassword, newPassword } = req.body;
+
+    const user = await User.findById(req.user.userId).select('+password');
+    if (!user) {
+      return sendError(res, 404, 'User not found');
+    }
+
+    const isMatch = await bcrypt.compare(currentPassword, user.password);
+    if (!isMatch) {
+      return sendError(res, 401, 'Current password is incorrect');
+    }
+
+    const salt = await bcrypt.genSalt(10);
+    user.password = await bcrypt.hash(newPassword, salt);
+    await user.save();
+
+    return sendSuccess(res, 200, {}, 'Password updated successfully');
+  } catch (error) {
+    return sendError(res, 500, error.message || 'Failed to update password');
+  }
+};
+
+// @route   PATCH /api/auth/profile
+// @access  Private
+const updateProfile = async (req, res) => {
+  try {
+    const errors = validationResult(req);
+    if (!errors.isEmpty()) {
+      return sendError(res, 400, 'Validation failed', errors.array());
+    }
+
+    const { name, email } = req.body;
+
+    if (email) {
+      const existing = await User.findOne({
+        email: email.toLowerCase(),
+        _id: { $ne: req.user.userId },
+      });
+      if (existing) {
+        return sendError(res, 409, 'An account with this email already exists');
+      }
+    }
+
+    const user = await User.findById(req.user.userId);
+    if (!user) {
+      return sendError(res, 404, 'User not found');
+    }
+
+    if (name) user.name = name;
+    if (email) user.email = email.toLowerCase();
+    await user.save();
+
+    return sendSuccess(
+      res,
+      200,
+      {
+        user: {
+          id: user._id,
+          name: user.name,
+          email: user.email,
+          role: user.role,
+        },
+      },
+      'Profile updated successfully'
+    );
+  } catch (error) {
+    return sendError(res, 500, error.message || 'Failed to update profile');
+  }
+};
+
+module.exports = { signup, login, getMe, changePassword, updateProfile };
