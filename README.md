@@ -9,11 +9,11 @@ quizzes with auto-grading, instructor/student dashboards, and certificate genera
 
 | Module | Owner |
 |---|---|
-| System architecture, DB schema, JWT auth, quiz/auto-grading, final integration | Team lead |
-| Course upload (creation + video/PDF/notes upload) | Member 2 |
-| Enrollment + progress tracking | Member 3 |
-| Dashboards (instructor + student) | Member 4 |
-| Certificate generation + testing | Member 5 |
+| System architecture, DB schema, JWT auth, quiz/auto-grading, final integration | Kunal |
+| Course upload (creation + video/PDF/notes upload) | Utkarsh |
+| Enrollment + progress tracking | Sinchana |
+| Dashboards (instructor + student) | Trisha |
+| Certificate generation + testing | Lavish |
 
 See [`docs/API_CONTRACT.md`](docs/API_CONTRACT.md) for the full endpoint contract, including
 endpoints owned by other members — define your routes against that contract so everything
